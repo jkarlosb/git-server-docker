@@ -3,7 +3,7 @@ version: '2'
 services:
 
   git-server:
-    image: jkarlos/git-server-docker
+    image: ghcr.io/mwulffn/git-server-docker:latest
     #build: .
     restart: always
     container_name: git-server
@@ -12,4 +12,11 @@ services:
     volumes:
     - ~/git-server/keys:/git-server/keys
     - ~/git-server/repos:/git-server/repos
+    environment:
+      - PUID=1000
+      - PGID=1000
+      # Uncomment and adjust to match your host user's UID/GID to avoid permission issues
+      # You can find your UID/GID with: id -u and id -g
+      #- PUID=1001
+      #- PGID=1001
 
